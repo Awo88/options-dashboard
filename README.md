@@ -1,68 +1,44 @@
-# Options Pricing Dashboard: Black-Scholes, Greeks & Payoff Analysis
+# Options Pricing Dashboard - Python Streamlit
 
-I built this to actually understand how option prices behave in response to
-changes in strike, volatility, time to expiration, and interest rates. I'd
-been looking at options chains on Robinhood and wanted to see the math behind
-the numbers - not just read about it.
+I built this dashboard in Python to make the Black-Scholes-Merton option model interactive without using JavaScript or Java as the project language.
 
-Live demo: https://awo88.github.io/options-dashboard/
+The app prices European call and put options, calculates all five Greeks, shows risk-neutral probability through the `d1` and `d2` normal curve, and plots expiration P&L with spot, strike, and breakeven reference lines.
 
 ## What it does
 
-- Prices European call and put options using Black-Scholes-Merton
-- Updates the theoretical price in real time as you adjust parameters
-- Calculates all five Greeks and shows risk-neutral probability with a live d1/d2 bell curve
-- Shows moneyness (ITM / ATM / OTM), breakeven, intrinsic value, and time value
-- Plots the P&L at expiration with reference lines for spot, strike, and breakeven
-
-## Parameters
-
-| Parameter | Default | Range |
-|-----------|---------|-------|
-| Spot price (S) | $150 | $50 - $300 |
-| Strike price (K) | $155 | $50 - $300 |
-| Time to expiry (T) | 91 days | 1 - 730 days |
-| Risk-free rate (r) | 5.0% | 0 - 15% |
-| Volatility (sigma) | 22% | 5 - 150% |
+- Prices European calls and puts with Black-Scholes-Merton
+- Calculates Delta, Gamma, Theta, Vega, and Rho
+- Shows moneyness, breakeven, intrinsic value, and time value
+- Visualizes `P(ITM)` using the standard normal distribution
+- Plots option P&L at expiration
 
 ## Stack
 
-- React 18 + Vite
-- Recharts for the payoff chart plus a custom SVG bell curve
-- All BSM math implemented from scratch in JavaScript - no external finance library
-- Vitest for unit tests
-- Deployed via GitHub Actions to GitHub Pages
+- Python
+- Streamlit
+- pandas
+- matplotlib
+- pytest
 
 ## Run locally
 
-git clone https://github.com/Awo88/options-dashboard.git
-cd options-dashboard
-npm install
-npm run dev
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
 
-Tests: npm test
+Tests:
 
-## What I noticed
-
-Gamma peaks right at the money and drops off sharply in both directions -
-which makes sense because that's where small moves in the underlying have
-the biggest impact on delta. Vega is also highest ATM but is more sensitive
-to time remaining; longer-dated options have much higher vega than near-expiry
-ones with the same strike.
-
-The d1/d2 bell curve made the risk-neutral probability more intuitive than the formula alone.
-A 22% vol ATM call with 30 days left loses roughly twice as much per day as
-the same option with 90 days left, even though the total time value is lower.
+```bash
+pytest tests -q
+```
 
 ## Limitations
 
-This prices European options only - no early exercise. No dividends, no
-stochastic volatility, no bid-ask spread. Black-Scholes assumes constant vol,
-which is why real options chains show a volatility smile rather than a flat
-surface. A future version could pull live IV from an options chain and overlay
-it against the constant-vol assumption to show where the model breaks down.
+This dashboard prices European options only. It does not model early exercise, dividends, transaction costs, bid-ask spreads, stochastic volatility, or changing interest rates.
 
-## References
+## Related project
 
-- Black, F. & Scholes, M. (1973). The Pricing of Options and Corporate Liabilities. Journal of Political Economy.
-- Hull, J. (2022). Options, Futures, and Other Derivatives. (11th ed.) - Chapters 10-15
+The more complete Python research project is here:
+
+https://github.com/Awo88/options-pricing-analysis
